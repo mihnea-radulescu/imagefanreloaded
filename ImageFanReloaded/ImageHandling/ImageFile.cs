@@ -22,13 +22,17 @@ public class ImageFile : ImageFileBase
 		IImageResizer imageResizer,
 		IFileSizeEngine fileSizeEngine,
 		IImageFileContentLogic imageFileContentLogic,
-		IImageFileData imageFileData)
+		IImageFileData imageFileData,
+		int imageIndexInList,
+		int imageCountInList)
 			: base(
 				globalParameters,
 				imageResizer,
 				fileSizeEngine,
 				imageFileContentLogic,
-				imageFileData)
+				imageFileData,
+				imageIndexInList,
+				imageCountInList)
 	{
 	}
 

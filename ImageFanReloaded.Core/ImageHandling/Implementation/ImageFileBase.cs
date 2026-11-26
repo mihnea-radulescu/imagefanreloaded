@@ -15,7 +15,9 @@ public abstract class ImageFileBase : IImageFile
 		IImageResizer imageResizer,
 		IFileSizeEngine fileSizeEngine,
 		IImageFileContentLogic imageFileContentLogic,
-		IImageFileData imageFileData)
+		IImageFileData imageFileData,
+		int imageIndexInList,
+		int imageCountInList)
 	{
 		GlobalParameters = globalParameters;
 
@@ -24,12 +26,17 @@ public abstract class ImageFileBase : IImageFile
 		_imageFileContentLogic = imageFileContentLogic;
 
 		ImageFileData = imageFileData;
+		ImageIndexInList = imageIndexInList;
+		ImageCountInList = imageCountInList;
+
 		ImageSize = GlobalParameters.InvalidImage.Size;
 
 		_thumbnailGenerationLock = new Lock();
 	}
 
 	public IImageFileData ImageFileData { get; }
+	public int ImageIndexInList { get; }
+	public int ImageCountInList { get; }
 
 	public ImageSize ImageSize { get; private set; }
 	public bool IsAnimatedImage { get; private set; }
@@ -270,9 +277,11 @@ public abstract class ImageFileBase : IImageFile
 		var fileSizeInKilobytesForDisplay = decimal.Round(
 			fileSizeInKilobytes, GlobalParameters.DecimalDigitCountForDisplay);
 
+		var normalizedImageIndexInList = ImageIndexInList + 1;
+
 		var imageInfo = HasImageReadError
-			? $"{imageFileInfo} - image read error - {fileSizeInKilobytesForDisplay} KB"
-			: $"{imageFileInfo} - {ImageSize} - {fileSizeInKilobytesForDisplay} KB";
+			? $"{normalizedImageIndexInList}/{ImageCountInList} - {imageFileInfo} - image read error - {fileSizeInKilobytesForDisplay} KB"
+			: $"{normalizedImageIndexInList}/{ImageCountInList} - {imageFileInfo} - {ImageSize} - {fileSizeInKilobytesForDisplay} KB";
 
 		return imageInfo;
 	}

@@ -15,9 +15,9 @@ public class App : Application
 	public override async void OnFrameworkInitializationCompleted()
 	{
 		var desktop =
-			(IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
+			ApplicationLifetime! as IClassicDesktopStyleApplicationLifetime;
 
-		IAppBootstrap appBootstrap = new AppBootstrap(desktop);
+		IAppBootstrap appBootstrap = new AppBootstrap(desktop!);
 		await appBootstrap.BootstrapApplication();
 	}
 }

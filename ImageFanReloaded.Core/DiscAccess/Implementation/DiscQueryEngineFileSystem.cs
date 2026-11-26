@@ -192,8 +192,11 @@ public class DiscQueryEngineFileSystem : IDiscQueryEngineFileSystem
 			globalOrderingForRecursiveFolderBrowsing);
 
 		var imageFiles = imageFileDataList
-			.Select(anImageFileData =>
-				_imageFileFactory.GetImageFile(anImageFileData))
+			.Select((anImageFileData, anImageIndexInList) =>
+				_imageFileFactory.GetImageFile(
+					anImageFileData,
+					anImageIndexInList,
+					imageFileDataList.Count))
 			.ToList();
 
 		fileSystemEntryInfo.ImageFilesTotalSizeInBytes =

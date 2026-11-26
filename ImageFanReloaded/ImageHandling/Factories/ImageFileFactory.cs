@@ -40,13 +40,18 @@ public class ImageFileFactory : IImageFileFactory
 		_activeImageFileContentLogic = _directImageFileContentLogic;
 	}
 
-	public IImageFile GetImageFile(IImageFileData imageFileData)
-		=> new ImageFile(
-			_globalParameters,
-			_imageResizer,
-			_fileSizeEngine,
-			_activeImageFileContentLogic,
-			imageFileData);
+	public IImageFile GetImageFile(
+		IImageFileData imageFileData,
+		int imageIndexInList,
+		int imageCountInList)
+			=> new ImageFile(
+				_globalParameters,
+				_imageResizer,
+				_fileSizeEngine,
+				_activeImageFileContentLogic,
+				imageFileData,
+				imageIndexInList,
+				imageCountInList);
 
 	private readonly IGlobalParameters _globalParameters;
 

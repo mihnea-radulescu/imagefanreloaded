@@ -7,5 +7,8 @@ public interface IImageFileFactory
 	void EnableThumbnailCaching();
 	void DisableThumbnailCaching();
 
-	IImageFile GetImageFile(IImageFileData imageFileData);
+	IImageFile GetImageFile(
+		IImageFileData imageFileData,
+		int imageIndexInList,
+		int imageCountInList);
 }

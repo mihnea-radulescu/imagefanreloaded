@@ -8,6 +8,8 @@ namespace ImageFanReloaded.Core.ImageHandling;
 public interface IImageFile
 {
 	IImageFileData ImageFileData { get; }
+	int ImageIndexInList { get; }
+	int ImageCountInList { get; }
 
 	ImageSize ImageSize { get; }
 	bool IsAnimatedImage { get; }

@@ -64,7 +64,11 @@ public class FileSystemEntryInfoFactory : IFileSystemEntryInfoFactory
 	public IFileSystemEntryInfo GetSpecialFolderEntryInfo(
 		string name, string path, bool zipArchivesEnabled)
 			=> new FolderEntryInfo(
-				null, name, path, zipArchivesEnabled, GetIcon(name));
+				null,
+				name,
+				path,
+				zipArchivesEnabled,
+				GetSpecialFolderIcon(name));
 
 	private const string HomeFolderName = "Home";
 
@@ -77,6 +81,6 @@ public class FileSystemEntryInfoFactory : IFileSystemEntryInfoFactory
 	private readonly IReadOnlyDictionary<string, IImage>
 		_specialFolderToIconMapping;
 
-	private IImage GetIcon(string aSpecialFolderName)
+	private IImage GetSpecialFolderIcon(string aSpecialFolderName)
 		=> _specialFolderToIconMapping[aSpecialFolderName];
 }
