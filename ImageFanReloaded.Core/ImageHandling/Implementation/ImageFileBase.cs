@@ -46,53 +46,41 @@ public abstract class ImageFileBase : IImageFile
 
 	public IImage GetImage(bool applyImageOrientation)
 	{
-		var imageData = ImageData.Null;
+		using var imageData = _imageFileContentLogic.GetImageData(
+			ImageFileData);
 
-		try
+		if (imageData.ImageDataStream is null)
 		{
-			imageData = _imageFileContentLogic.GetImageData(
-				ImageFileData);
+			HasImageReadError = true;
+		}
 
-			if (imageData.ImageDataStream is null)
+		IImage image;
+
+		if (HasImageReadError)
+		{
+			image = GlobalParameters.InvalidImage;
+		}
+		else
+		{
+			try
 			{
-				HasImageReadError = true;
+				image = GetImageFromStream(
+					ImageFileData,
+					imageData.ImageDataStream!,
+					imageData.IsKnownImage,
+					applyImageOrientation);
+
+				SetImageProperties(image);
 			}
-
-			IImage image;
-
-			if (HasImageReadError)
+			catch
 			{
 				image = GlobalParameters.InvalidImage;
-			}
-			else
-			{
-				try
-				{
-					image = GetImageFromStream(
-						ImageFileData,
-						imageData.ImageDataStream!,
-						imageData.IsKnownImage,
-						applyImageOrientation);
 
-					SetImageProperties(image);
-				}
-				catch
-				{
-					image = GlobalParameters.InvalidImage;
-
-					HasImageReadError = true;
-				}
-			}
-
-			return image;
-		}
-		finally
-		{
-			if (imageData != ImageData.Null)
-			{
-				imageData.Dispose();
+				HasImageReadError = true;
 			}
 		}
+
+		return image;
 	}
 
 	public (IImage, IImage) GetImageAndResizedImage(

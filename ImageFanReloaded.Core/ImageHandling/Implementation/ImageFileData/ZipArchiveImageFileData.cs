@@ -58,7 +58,7 @@ public class ZipArchiveImageFileData : ImageFileDataBase
 		}
 		catch
 		{
-			return ImageData.Null;
+			return ImageData.Null();
 		}
 	}
 
