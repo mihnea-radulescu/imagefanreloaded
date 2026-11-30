@@ -80,6 +80,14 @@
 	</screenshots>
 
 	<releases>
+		<release version="1.2026.12.01" date="2026-12-01">
+			<description>
+				<ul>
+					<li>Extended image info with index in image list</li>
+					<li>Updated application libraries</li>
+				</ul>
+			</description>
+		</release>
 		<release version="1.2026.11.11" date="2026-11-11">
 			<description>
 				<p>Updated application framework and libraries</p>
