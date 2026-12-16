@@ -25,6 +25,7 @@ public class AppBuilderInitializer
 		AppBuilder
 			.Configure<TestApp>()
 			.UsePlatformDetect()
+			.UseWaylandWithFallback()
 			.WithInterFont()
 			.LogToTrace()
 			.SetupWithoutStarting();
