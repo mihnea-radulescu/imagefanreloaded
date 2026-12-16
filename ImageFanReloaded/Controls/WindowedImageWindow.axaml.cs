@@ -68,8 +68,9 @@ public partial class WindowedImageWindow : Window, IImageView
 			{
 				if (_halfScaledScreenSize is null)
 				{
-					_halfScaledScreenSize = ScreenInfo!.GetHalfScaledScreenSize(
-						this);
+					_halfScaledScreenSize = await ScreenInfo!
+						.GetHalfScaledScreenSize(this);
+
 					Width = _halfScaledScreenSize.Width;
 					Height = _halfScaledScreenSize.Height;
 				}

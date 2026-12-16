@@ -75,7 +75,7 @@ public partial class FullScreenImageWindow : Window, IImageView
 		_imageFile = imageFile;
 		Title = _imageFile.ImageFileData.FileName;
 
-		_scaledScreenSize ??= ScreenInfo!.GetScaledScreenSize(this);
+		_scaledScreenSize ??= await ScreenInfo!.GetScaledScreenSize(this);
 
 		await DisplayResizedImage();
 

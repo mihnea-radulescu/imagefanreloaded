@@ -4,6 +4,9 @@
 
 	<id>io.github.mihnea_radulescu.imagefanreloaded</id>
 
+	<metadata_license>CC0-1.0</metadata_license>
+	<project_license>GPL-3.0-or-later</project_license>
+
 	<name>ImageFan Reloaded</name>
 	<summary>Tab-based image viewer</summary>
 
@@ -11,10 +14,13 @@
 		<name>Mihnea Rădulescu</name>
 	</developer>
 
-	<content_rating type="oars-1.1" />
+	<url type="homepage">https://github.com/mihnea-radulescu/imagefanreloaded</url>
+	<url type="bugtracker">https://github.com/mihnea-radulescu/imagefanreloaded/issues</url>
+	<url type="vcs-browser">https://github.com/mihnea-radulescu/imagefanreloaded</url>
 
-	<metadata_license>CC0-1.0</metadata_license>
-	<project_license>GPL-3.0-or-later</project_license>
+	<launchable type="desktop-id">io.github.mihnea_radulescu.imagefanreloaded.desktop</launchable>
+
+	<content_rating type="oars-1.1" />
 
 	<supports>
 		<control>keyboard</control>
@@ -24,12 +30,6 @@
 	<requires>
 		<display_length compare="ge">768</display_length>
 	</requires>
-
-	<launchable type="desktop-id">io.github.mihnea_radulescu.imagefanreloaded.desktop</launchable>
-
-	<url type="homepage">https://github.com/mihnea-radulescu/imagefanreloaded</url>
-	<url type="bugtracker">https://github.com/mihnea-radulescu/imagefanreloaded/issues</url>
-	<url type="vcs-browser">https://github.com/mihnea-radulescu</url>
 
 	<description>
 		<p>ImageFan Reloaded is a feature-rich, tab-based image viewer, supporting multi-core processing.</p>
@@ -80,6 +80,14 @@
 	</screenshots>
 
 	<releases>
+		<release version="1.2026.12.16" date="2026-12-16">
+			<description>
+				<ul>
+					<li>Added Wayland support</li>
+					<li>Updated application framework and libraries</li>
+				</ul>
+			</description>
+		</release>
 		<release version="1.2026.12.01" date="2026-12-01">
 			<description>
 				<ul>
